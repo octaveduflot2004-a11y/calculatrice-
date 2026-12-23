@@ -67,8 +67,9 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 #add{display:flex;gap:8px;align-items:flex-end}#add button{flex:none;min-height:48px}
 #new,#rename,#newcode{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:none;padding:10px 14px}
 #new{resize:none;field-sizing:content;max-height:200px}
+#note::before{content:'';position:fixed;z-index:3;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg)}
 #names{list-style:none;margin:6px 0 0;padding:0 20px 40px 0}
-#names .h{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--soft);font-size:16px;font-weight:600;padding:calc(16px + env(safe-area-inset-top)) 0 6px;margin-top:calc(-1*env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+#names .h{position:sticky;top:env(safe-area-inset-top);z-index:1;background:var(--bg);color:var(--soft);font-size:16px;font-weight:600;padding:16px 0 6px;border-bottom:1px solid var(--line)}
 #names button{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:0;border:0;background:none;text-align:left;font-size:18px;font-weight:600}
 #names button>span{flex:1;align-self:stretch;display:flex;align-items:center;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid var(--line)}
 #names i,#names img{width:46px;height:46px;border-radius:50%;flex:none}
@@ -257,7 +258,7 @@ function jump(e){
   const box=$('az').children,y=e.clientY,k=[...box].findIndex(b=>y<b.getBoundingClientRect().bottom),i=k<0?AZ.length-1:k;
   const hs=[...document.querySelectorAll('#names .h')];if(!hs.length)return;
   const h=hs.find(x=>AZ.indexOf(x.dataset.l)>=i)||hs.at(-1);
-  scrollTo(0,h.nextElementSibling.getBoundingClientRect().top+scrollY-h.offsetHeight);
+  scrollTo(0,h.nextElementSibling.getBoundingClientRect().top+scrollY-h.offsetHeight-parseFloat(getComputedStyle($('note')).paddingTop));
 }
 $('az').onpointerdown=e=>{e.preventDefault();$('az').setPointerCapture(e.pointerId);document.activeElement?.blur();jump(e)};
 $('az').onpointermove=e=>{if(e.buttons)jump(e)};
