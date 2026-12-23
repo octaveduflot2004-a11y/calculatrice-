@@ -68,22 +68,31 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 #new,#rename,#newcode{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:none;padding:10px 14px}
 #new{resize:none;field-sizing:content;max-height:200px}
 #note::before{content:'';position:fixed;z-index:3;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg)}
+#seek{display:flex;align-items:center;gap:10px;background:var(--key);border-radius:24px;padding:0 6px 0 16px;margin-bottom:12px;color:var(--soft)}
+#seek:focus-within{outline:2px solid var(--pale)}
+#q{flex:1;border:0;background:none;outline:0;min-height:48px;padding:0;color:var(--ink);font-size:17px}
+#q::placeholder,#new::placeholder{color:var(--soft);opacity:1}
+#qx{border:0;background:none;width:44px;height:44px;padding:0;display:grid;place-items:center;color:var(--ink)}
+.seek h2,.seek #add{display:none}
+.seek #seek{position:sticky;top:calc(env(safe-area-inset-top) + 4px);z-index:2;box-shadow:0 0 0 8px var(--bg)}
+.seek #names .h{position:static}
 #names{list-style:none;margin:6px 0 0;padding:0 20px 40px 0}
 #names .h{position:sticky;top:env(safe-area-inset-top);z-index:1;background:var(--bg);color:var(--soft);font-size:16px;font-weight:600;padding:16px 0 6px;border-bottom:1px solid var(--line)}
 #names button{width:100%;display:flex;align-items:center;min-height:54px;padding:0;border:0;background:none;text-align:left;font-size:18px;font-weight:600}
 #names button>span{flex:1;align-self:stretch;display:flex;align-items:center;overflow-wrap:anywhere;padding:10px 0;border-bottom:1px solid var(--line)}
-#az{position:fixed;z-index:2;right:max(0px,calc(50% - 350px));top:calc(190px + env(safe-area-inset-top));bottom:calc(16px + env(safe-area-inset-bottom));width:28px;display:flex;flex-direction:column;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#az{position:fixed;z-index:2;right:max(0px,calc(50% - 350px));top:calc(246px + env(safe-area-inset-top));bottom:calc(16px + env(safe-area-inset-bottom));width:28px;display:flex;flex-direction:column;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #az b{flex:0 1 19px;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:700;color:#6f92ff}
 .hint{color:var(--soft);margin:12px 0}
 #msg{color:var(--red);padding-top:8px;margin:0 auto}
 #pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:16px -18px}
-#pics button{aspect-ratio:1;border:0;padding:0;background:var(--key);display:block;overflow:hidden}
+#pics button{aspect-ratio:1;border:0;padding:0;background:var(--key);display:block;overflow:hidden;position:relative}
+#pics span{position:absolute;right:6px;bottom:4px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 0 4px #000,0 1px 2px #000}
 #pics img{width:100%;height:100%;object-fit:cover;display:block}
 #view{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);max-width:none!important}
 #view .bar{padding-inline:18px}
 #film{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #film::-webkit-scrollbar{display:none}
-#film img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+#film>*{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 30px}
 label{display:block;margin-bottom:6px}
 </style>
@@ -92,6 +101,7 @@ label{display:block;margin-bottom:6px}
 <p id="msg" role="status" hidden></p>
 <section id="vList">
 <h2>Mes noms</h2>
+<div id="seek"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M13 13l4.500 4.500"/></svg><input id="q" type="text" placeholder="Recherche" aria-label="Rechercher un nom" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="qx" type="button" aria-label="Quitter la recherche" hidden><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
 <form id="add"><textarea id="new" rows="1" aria-label="Noms à ajouter" placeholder="Ajoute des noms"></textarea><button class="b main">Ajouter</button></form>
 <p class="hint" id="empty">Chargement…</p>
 <ul id="names"></ul>
@@ -100,9 +110,9 @@ label{display:block;margin-bottom:6px}
 <section id="vOne" hidden>
 <input id="rename" aria-label="Nom">
 <div id="pics"></div>
-<p class="hint" id="nopic">Aucune photo pour l'instant.</p>
-<div class="row"><button class="b main" id="pick">Ajouter une photo</button><button class="b del" id="kill">Supprimer ce nom</button></div>
-<input type="file" id="file" accept="image/*" multiple hidden>
+<p class="hint" id="nopic">Aucune photo ni vidéo pour l'instant.</p>
+<div class="row"><button class="b main" id="pick">Ajouter photos ou vidéos</button><button class="b del" id="kill">Supprimer ce nom</button></div>
+<input type="file" id="file" accept="image/*,video/*" multiple hidden>
 </section>
 <div id="view" role="dialog" aria-label="Photo" hidden><div class="bar"><button id="vBack">← Retour</button><button id="vDel">Retirer</button></div><div id="film" tabindex="0"></div></div>
 <section id="vCode" hidden>
@@ -135,8 +145,13 @@ const Store=(()=>{
         update:async v=>put(k,{...await get(k),...v}),delete:async()=>{await run('docs','readwrite',o=>o.delete(k));await fire()}}),
       collection:()=>({onSnapshot:(f,err)=>{subs.add(f);names().then(s=>subs.has(f)&&f(s),err);return()=>subs.delete(f)}})},
     assets:{upload:async b=>{const id=crypto.randomUUID();const buf=await b.arrayBuffer();await run('photos','readwrite',o=>o.put(buf,id));return {id}},
-      delete:id=>run('photos','readwrite',o=>o.delete(id))},
-    url:async id=>{if(!urls.has(id)){const b=await run('photos','readonly',o=>o.get(id));if(!b)return '';urls.set(id,URL.createObjectURL(new Blob([b],{type:'image/jpeg'})))}return urls.get(id)},
+      /* vidéo : identifiant « v:…:durée », gardée telle quelle, avec une vignette à part */
+      video:async(b,vignette,sec)=>{const id='v:'+crypto.randomUUID()+':'+sec;
+        await run('photos','readwrite',o=>{if(vignette)o.put(vignette,id+'/p');return o.put(b,id)});
+        const x=await run('photos','readonly',o=>o.get(id));if(x.size!==b.size)throw new Error();await x.slice(0,16).arrayBuffer();
+        return {id}},
+      delete:id=>run('photos','readwrite',o=>{o.delete(id+'/p');return o.delete(id)})},
+    url:async id=>{if(!urls.has(id)){const b=await run('photos','readonly',o=>o.get(id));if(!b)return '';urls.set(id,URL.createObjectURL(b instanceof Blob?b:new Blob([b],{type:'image/jpeg'})))}return urls.get(id)},
     forget:()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls.clear()}
   };
 })();
@@ -216,7 +231,7 @@ function unlock(){
 }
 function lock(){
   closePic();open=false;picking=false;if(typeof stop==='function')stop();stop=null;list=[];cur=null;Store.forget();
-  $('names').replaceChildren();$('az').hidden=true;$('pics').replaceChildren();$('rename').value='';$('newcode').value='';$('new').value='';say('');
+  $('names').replaceChildren();$('az').hidden=true;$('pics').replaceChildren();$('rename').value='';$('newcode').value='';$('new').value='';seek(false);say('');
   $('note').hidden=true;$('calc').hidden=false;
 }
 $('lock').onclick=lock;
@@ -232,25 +247,38 @@ function go(v,id){
 }
 $('back').onclick=()=>{say('');go(view==='list'?'code':'list')};
 const el=(t,p,...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
-const pic=(id,p)=>{const i=el('img',p);Store.url(id).then(u=>{if(u)i.src=u}).catch(()=>{});return i};
+const isVid=id=>id.startsWith('v:'),duree=id=>{const t=+id.split(':')[2]||0;return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const vid=id=>{const v=el('video',{controls:true,playsInline:true,preload:'metadata'});v.setAttribute('playsinline','');
+  Store.url(id+'/p').then(u=>{if(u)v.poster=u}).catch(()=>{});Store.url(id).then(u=>{if(u)v.src=u}).catch(()=>{});return v};
+const pic=(id,p)=>{const i=el('img',p);Store.url(isVid(id)?id+'/p':id).then(u=>{if(u)i.src=u}).catch(()=>{});return i};
 function render(){
   if(view==='list'){
     let last='';
-    $('names').replaceChildren(...list.flatMap(n=>{
+    const mots=same($('q').value).split(' ').filter(Boolean),vus=mots.length?list.filter(n=>trouve(n.nom,mots)):list;
+    $('names').replaceChildren(...vus.flatMap(n=>{
       const l=lettre(n.nom),b=el('button',{type:'button',onclick:()=>{say('');go('one',n.id)}},el('span',{textContent:n.nom}));
       const out=[el('li',{},b)];
-      if(l!==last){const h=el('li',{className:'h',textContent:l});h.dataset.l=l;out.unshift(h);last=l}
+      if(l!==last&&!mots.length){const h=el('li',{className:'h',textContent:l});h.dataset.l=l;out.unshift(h);last=l}
       return out;
     }));
-    $('az').hidden=!list.length;
-    $('empty').textContent=list.length?'':'Aucun nom pour le moment.';$('empty').hidden=!!list.length;
+    $('az').hidden=!list.length||!!mots.length;
+    $('empty').textContent=!list.length?'Aucun nom pour le moment.':vus.length?'':'Aucun résultat pour « '+$('q').value.trim()+' »';$('empty').hidden=!!vus.length;
   }else if(view==='one'){
     const n=list.find(x=>x.id===cur);if(!n)return go('list');
     const p=n.photos||[];
-    $('pics').replaceChildren(...p.map((id,i)=>el('button',{type:'button',ariaLabel:'Ouvrir la photo '+(i+1),onclick:()=>openPic(i)},pic(id,{alt:''}))));
+    $('pics').replaceChildren(...p.map((id,i)=>{
+      const b=el('button',{type:'button',ariaLabel:(isVid(id)?'Ouvrir la vidéo ':'Ouvrir la photo ')+(i+1),onclick:()=>openPic(i)},pic(id,{alt:''}));
+      if(isVid(id))b.append(el('span',{textContent:'▶\uFE0E '+duree(id)}));return b}));
     $('nopic').hidden=!!p.length;
   }
 }
+/* recherche : chaque mot tapé doit être le début d'un mot du nom */
+const trouve=(nom,mots)=>{const w=same(nom).split(' ');return mots.every(m=>w.some(x=>x.startsWith(m)))};
+function seek(on){$('vList').classList.toggle('seek',on);$('qx').hidden=!on;if(!on)$('q').value=''}
+$('q').onfocus=()=>{say('');seek(true)};
+$('q').oninput=()=>{render();scrollTo(0,0)};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur();if(e.key==='Escape')$('qx').click()};
+$('qx').onclick=()=>{$('q').blur();seek(false);render();scrollTo(0,0)};
 /* alphabet sur le côté : toucher ou glisser */
 const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ#';
 $('az').append(...[...AZ].map(c=>el('b',{textContent:c})));
@@ -268,13 +296,13 @@ const at=()=>Math.round($('film').scrollLeft/($('film').clientWidth||1));
 function openPic(i){
   const n=list.find(x=>x.id===cur);if(!n)return;
   film=[...(n.photos||[])];say('');disarm();
-  $('film').replaceChildren(...film.map(id=>pic(id,{alt:'Photo de '+n.nom})));
+  $('film').replaceChildren(...film.map(id=>isVid(id)?vid(id):pic(id,{alt:'Photo de '+n.nom})));
   $('view').hidden=false;document.documentElement.style.overflow='hidden';$('film').scrollLeft=i*$('film').clientWidth;
 }
-function closePic(){if($('view').hidden)return;disarm();$('view').hidden=true;$('film').replaceChildren();film=[];document.documentElement.style.overflow=''}
+function closePic(){if($('view').hidden)return;disarm();$('film').querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});$('view').hidden=true;$('film').replaceChildren();film=[];document.documentElement.style.overflow=''}
 $('vBack').onclick=closePic;
 $('vDel').onclick=e=>{const p=film[at()],id=cur;sure(e.currentTarget,()=>{closePic();removePic(id,p)})};
-$('film').onscroll=()=>disarm();
+$('film').onscroll=()=>{disarm();const i=at();[...$('film').children].forEach((v,k)=>{if(k!==i&&v.pause)v.pause()})};
 /* confirmation en deux touches */
 let armed=null;
 function disarm(){if(armed){armed.b.textContent=armed.t;armed=null}}
@@ -327,19 +355,45 @@ async function shrink(f){
     return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error()),'image/jpeg',.85));
   }finally{URL.revokeObjectURL(u)}
 }
-$('pick').onclick=()=>{if(!assets){say("L'ajout de photos n'est pas disponible ici.");return}picking=true;$('file').click()};
+/* vignette et durée d'une vidéo ; sans vignette, la vidéo est gardée quand même */
+async function apercu(f){
+  const u=URL.createObjectURL(f),v=el('video',{muted:true,playsInline:true,preload:'auto'});v.setAttribute('playsinline','');v.setAttribute('muted','');
+  const ev=n=>new Promise((ok,ko)=>{v.addEventListener(n,ok,{once:true});v.addEventListener('error',ko,{once:true});setTimeout(ko,8000)});
+  let sec=0,vignette=null;
+  try{
+    const pret=ev('loadeddata');v.src=u;v.play().catch(()=>{});await pret;v.pause();
+    sec=Number.isFinite(v.duration)?Math.round(v.duration):0;
+    const va=ev('seeked');v.currentTime=Math.min(.3,(v.duration||1)/2);await va;await new Promise(r=>setTimeout(r,80));
+    const k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)),c=el('canvas',{width:Math.round(v.videoWidth*k),height:Math.round(v.videoHeight*k)});
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));vignette=b&&await b.arrayBuffer();
+  }catch{}finally{v.removeAttribute('src');v.load();URL.revokeObjectURL(u)}
+  return {vignette,sec};
+}
+$('pick').onclick=()=>{if(!assets){say("L'ajout n'est pas disponible ici.");return}picking=true;$('file').click()};
 $('file').addEventListener('cancel',()=>picking=false);
 document.addEventListener('pointerdown',()=>picking=false,true);
 $('file').onchange=async()=>{
   const fs=[...$('file').files],id=cur;$('file').value='';picking=false;
   if(!fs.length||!id)return;
-  let ph=[...(list.find(n=>n.id===id)?.photos||[])];
   $('pick').disabled=true;$('pick').textContent='Envoi…';say('');
+  let i=0;
   for(const f of fs){
-    let b;try{b=await shrink(f)}catch{say("Cette image n'a pas pu être lue. Essaie avec un JPEG ou un PNG.");continue}
-    try{const a=await assets.upload(b);ph=[...ph,a.id];await db.doc('noms/'+id).update({photos:ph})}catch{fail();break}
+    if(fs.length>1)$('pick').textContent='Envoi '+(++i)+' sur '+fs.length+'…';
+    let a;
+    try{
+      if(/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm)$/i.test(f.name)){
+        const {vignette,sec}=await apercu(f);a=await assets.video(new Blob([f],{type:f.type||'video/mp4'}),vignette,sec);
+      }else{
+        let b;try{b=await shrink(f)}catch{say("Cette image n'a pas pu être lue. Essaie avec un JPEG ou un PNG.");continue}
+        a=await assets.upload(b);
+      }
+      const d=await db.doc('noms/'+id).get();
+      if(!d.exists){assets.delete(a.id).catch(()=>{});break}
+      await db.doc('noms/'+id).update({photos:[...(d.data().photos||[]),a.id]});
+    }catch{if(a)assets.delete(a.id).catch(()=>{});say(/^video/.test(f.type)?"La vidéo n'a pas pu être enregistrée. Elle est peut-être trop lourde pour la place restante.":"L'enregistrement n'a pas marché. Vérifie qu'il reste de la place sur le téléphone.");break}
   }
-  $('pick').disabled=false;$('pick').textContent='Ajouter une photo';
+  $('pick').disabled=false;$('pick').textContent='Ajouter photos ou vidéos';
 };
 
 /* ---- code ---- */
