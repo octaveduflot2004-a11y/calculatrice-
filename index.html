@@ -5,7 +5,7 @@
 <title>Calculatrice</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17545b">
+<meta name="theme-color" content="#080e1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Calculatrice">
@@ -14,41 +14,41 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12201f);--ink:light-dark(#142a2c,#eaf3f1);--soft:light-dark(#5a6d6e,#9db3b1);--line:light-dark(#d7e0df,#2b3f3e);--petrol:#17545b;--sun:#ffc93c;--red:light-dark(#b3261e,#ff9c93)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#080e1f;--ink:#eef2ff;--soft:#8e9cc4;--line:#1f2b4d;--night:#080e1f;--key:#142045;--op:#1d2e63;--blue:#4d74f0;--pale:#a9bdff;--red:#ff9da0}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--petrol);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+:focus-visible{outline:2px solid var(--pale);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#calc{min-height:100vh;min-height:100dvh;max-width:460px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;color:#fff}
-#calc header{display:flex;align-items:center;gap:12px}
-#calc h1{font-size:26px;line-height:1.1;margin:0;font-weight:600}
-.logo{width:44px;height:44px;flex:none}
-.lcd{background:#cfe3c6;color:#17301f;border-radius:14px;padding:14px 18px;text-align:right;box-shadow:inset 0 3px 0 #0003;font-variant-numeric:tabular-nums}
-#expr{min-height:28px;font-size:19px;opacity:.75;overflow-wrap:anywhere}
-#res{font-size:clamp(34px,12vw,54px);line-height:1.15;min-height:1.15em;overflow-wrap:anywhere}
-.keys{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(58px,1fr);gap:10px;max-height:560px}
-.keys button{border:0;border-radius:14px;background:#f4f8f6;color:#142a2c;font-size:27px;box-shadow:0 4px 0 #0b3136}
-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b3136}
-.keys .op{background:#2f7f88;color:#fff}
-.keys .eq{background:var(--sun);color:#142a2c}
+#calc{min-height:100vh;min-height:100dvh;max-width:440px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}
+#calc header{display:flex;align-items:center;gap:10px}
+#calc h1{font-size:17px;line-height:1.2;margin:0;font-weight:500;color:var(--soft)}
+.logo{width:32px;height:32px;flex:none}
+.lcd{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:right;padding:0 8px;font-variant-numeric:tabular-nums}
+#expr{min-height:30px;font-size:20px;color:var(--soft);overflow-wrap:anywhere}
+#res{font-size:clamp(46px,17vw,72px);font-weight:300;line-height:1.1;min-height:1.1em;letter-spacing:-.02em;overflow-wrap:anywhere}
+#res.m{font-size:clamp(32px,11vw,46px)}#res.s{font-size:26px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(54px,9.600vh,80px);gap:12px}
+.keys button{border:0;border-radius:24px;background:var(--key);color:var(--ink);font-size:27px;font-weight:400;display:grid;place-items:center;user-select:none;-webkit-user-select:none;transition:background .15s,transform .1s}
+.keys button:active{background:#31488f;transform:scale(.96)}
+.keys .op{background:var(--op);color:var(--pale)}
+.keys .eq{background:var(--blue);color:#fff}
 .keys .z{grid-column:span 2}
 </style>
 <main id="calc">
 <header>
-<svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="1" width="34" height="42" rx="7" fill="#ffc93c"/><rect x="10" y="6" width="24" height="9" rx="2" fill="#17301f"/><g fill="#17545b"><rect x="10" y="19" width="6" height="5" rx="1.5"/><rect x="19" y="19" width="6" height="5" rx="1.5"/><rect x="28" y="19" width="6" height="5" rx="1.5"/><rect x="10" y="26.500" width="6" height="5" rx="1.5"/><rect x="19" y="26.500" width="6" height="5" rx="1.5"/><rect x="10" y="34" width="6" height="5" rx="1.5"/><rect x="19" y="34" width="6" height="5" rx="1.5"/></g><rect x="28" y="26.500" width="6" height="12.500" rx="1.5" fill="#fff"/></svg>
+<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#22377c"/><stop offset="1" stop-color="#0a1230"/></linearGradient></defs><g stroke="#fff" stroke-width="5.500" stroke-linecap="round"><path d="M34 25.500v17M25.500 34h17M57.500 34h17M28 60l12 12M40 60l-12 12"/><path stroke="#8fabff" d="M57.500 61.500h17M57.500 70.500h17"/></g></svg>
 <h1>Calculatrice</h1>
 </header>
 <div class="lcd"><div id="expr"></div><div id="res" aria-live="polite">0</div></div>
 <div class="keys" id="keys">
-<button class="op" data-k="C">C</button><button class="op" data-k="B" aria-label="Effacer un caractère">⌫</button><button class="op" data-k="%">%</button><button class="op" data-k="÷">÷</button>
+<button class="op" data-k="C">C</button><button class="op" data-k="B" aria-label="Effacer un caractère"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H10l-7-8zM13 11l6 6M19 11l-6 6"/></svg></button><button class="op" data-k="%">%</button><button class="op" data-k="÷">÷</button>
 <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="×">×</button>
 <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="−">−</button>
 <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
@@ -61,7 +61,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 #note>*{max-width:680px;margin-inline:auto;padding-inline:18px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:12px}
 .bar button,.b{min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;padding:8px 16px}
-.b.main{background:var(--sun);border-color:var(--sun);color:#142a2c;font-weight:600}
+.b.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 .b.del{color:var(--red)}
 #note h2{font-size:32px;line-height:1.1;margin:8px 0 14px}
 #add{display:flex;gap:8px;align-items:flex-end}#add button{flex:none;min-height:48px}
@@ -146,7 +146,7 @@ function calc(s){
   return v;
 }
 const fmt=v=>Number.isFinite(v)?String(+v.toPrecision(12)).replace('.',',').replace('-','−'):'Erreur';
-const show=()=>{$('expr').textContent=done?done+' =':'';$('res').textContent=ex||'0'};
+const show=()=>{$('expr').textContent=done?done+' =':'';$('res').textContent=ex||'0';$('res').className=ex.length>18?'s':ex.length>8?'m':''};
 function key(k){
   const op='+−×÷'.includes(k);
   if(k==='C'){ex='';done=false}
@@ -216,7 +216,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&open&&!pic
 function go(v,id){
   view=v;cur=id||null;disarm();
   $('vList').hidden=v!=='list';$('vOne').hidden=v!=='one';$('vCode').hidden=v!=='code';
-  $('back').textContent=v==='list'?'Changer le code':'Retour';
+  $('back').textContent=v==='list'?'Changer le code':'← Retour';
   if(v==='one')$('rename').value=list.find(n=>n.id===id)?.nom||'';
   render();scrollTo(0,0);
 }
